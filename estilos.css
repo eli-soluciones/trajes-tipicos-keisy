@@ -1,0 +1,344 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: Georgia, serif;
+	background: #faf7f1;
+	color: #39272a;
+}
+
+.encabezado {
+	background: #512d36;
+	color: white;
+	padding: 20px 6%;
+	display: flex;
+	justify-content: space-between;
+	align-content: center;
+	flex-wrap: wrap;
+    gap: 18px;
+}
+
+.logo {
+	color: #f5dfb9;
+	font-size: 22px;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.logo span{
+	color: white;
+}
+
+nav {
+	display: flex;
+	gap: 22px;
+	flex-wrap: wrap;
+}
+
+nav a {
+	color: white;
+	text-decoration: none;
+}
+
+nav a:hover {
+	color: #e6c18d;
+}
+
+button {
+	cursor: pointer;
+	font-family: inherit;
+}
+
+.boton-carrito {
+	background: #d5ad76;
+	color: #38252a;
+	padding: 11px 17px;
+	border: none;
+	border-radius: 5px;
+}
+
+.portada {
+	min-height: 530px;
+	display: flex;
+	align-items: center;
+	padding: 60px 9%;
+	background: linear-gradient(90deg, rgba(35, 20, 23, .85), rgba(35, 20, 23, .2));
+
+
+url("https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1600&q=85")
+center/cover:
+color:white;
+
+}
+
+.portada-contenido {
+	max-width: 570px;
+}
+
+.etiqueta,
+.titulo.seccion p {
+	color: #d5ad76;
+	letter-spacing: 3px;
+	font-size: 12px;
+	margin-bottom: 18px;
+}
+
+.portada h1 {
+	font-size: clamp(40px, 6vw, 65px);
+	margin-bottom: 20px;
+}
+
+.portada p {
+	line-height: 1.8;
+	margin-bottom: 25px;
+}
+.boton-principal {
+	display: inline-block;
+	background: #b78a58;
+	color: white;
+	border: none;
+	padding: 14px 25px;
+	border-radius: 4px;
+	text-decoration: none;
+	font-size: 15px;
+}
+.boton-principal:hover {
+	background: #91673e;
+}
+
+.categorias {
+	text-align: center;
+	padding: 55px 15px 25px;
+}
+
+.categorias h2,
+.titulo-seccion h2,
+.nosotros h2,
+.contacto h2 {
+	font-size: 32px;
+	margin-bottom: 25px;
+}
+
+.categorias-lista {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.categorias-lista button {
+	padding: 11px 19px;
+	border: 1px solid #b78a58;
+	background: transparent;
+	color: #512d36;
+	border-radius: 25px;
+}
+
+.categorias-lista button:hover {
+	background: #512d36;
+	color: white;
+}
+.catalogo {
+	padding: 55px 7%;
+}
+.titulo-seccion{
+	text-align: center;
+	margin-bottom: 30px;
+}
+
+#buscador {
+	display: block;
+	width: min(100%, 450px);
+	margin: 0 auto 35px;
+	padding: 15px;
+	border: 1px solid #d9c8b5;
+	border-radius: 5px;
+	font-size: 15px;
+}
+
+.productos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(20px, 1fr));
+	gap: 25px;
+}
+
+.producto {
+	background: white;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 40px 15px #00000012;
+	transition: transform .3s;
+}
+
+.producto img {
+	width: 100%;
+	height: 250px;
+	object-fit: cover;
+	background: #eee;
+}
+
+.producto-info {
+	margin-bottom: 20px;
+}
+
+.producto-info h3 {
+	margin-bottom: 9px;
+}
+
+.producto-info p {
+	color: #766b65;
+	font-size: 14px;
+	line-height: 1.5;
+	margin-bottom: 12px;
+}
+
+.precio {
+	display: block;
+	color: #9a633c;
+	font-weight: bold;
+	font-size: 20px;
+	margin-bottom: 15px;
+}
+
+.producto-info button {
+	width: 100%;
+	background: #512d36;
+	color: white;
+	padding: 12px;
+	border: none;
+	border-radius: 4px;
+}
+
+.producto-info button:hover {
+	background: #754650;
+}
+.sin-resultados {
+	text-align: center;
+	grid-column: 1 / -1;
+	padding: 30px;
+}
+
+.nosotros {
+	padding: 80px 10%;
+	background: #eee4d8;
+	text-align: center;
+}
+.nosotros div {
+	max-width: 750px;
+	margin: auto;
+}
+
+.nosotros p:last-child {
+	line-height: 1.9;
+}
+
+.contacto {
+	text-align: center;
+	padding: 75px 20px;
+}
+
+.contacto p{
+	margin-bottom: 25px;
+}
+
+.carrito-fondo {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: #0009;
+	z-index: 10;
+}
+
+.carrito-fondo.abierto {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.carrito {
+	background: #faf7f1;
+	width: min(420px, 100%);
+	height: 100%;
+	overflow-y: auto;
+	padding: 30px;
+}
+
+.cerrar {
+	float: right;
+	padding: 7px 12px;
+	border: none;
+	font-size: 20px;
+	background: transparent;
+}
+
+.carrito h2 {
+	margin: 35px 0 25px;
+}
+
+.item-carrito {
+	border-bottom: 1px solid #ddd;
+	padding: 15px 0;
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.item-carrito button {
+	padding: 5px 9px;
+}
+
+#total {
+	margin: 25px 0;
+}
+
+.carrito .boton-principal {
+	width: 100%;
+}
+
+footer {
+	text-align: center;
+	background: #512d36;
+	color: white;
+	padding: 35px 15px;
+	line-height: 2;
+}
+
+footer h2 {
+	color: #e6c18d;
+}
+
+@media (max-width: 700px){
+	.encabezado{
+		justify-content: center;
+		text-align: center;
+	}
+
+	nav {
+		justify-content: center;
+	}
+
+	.portada {
+		min-height: 430px;
+		text-align: center;
+		justify-content: center;
+	}
+
+	.categorias h2,
+	.titulo-seccion h2,
+	.nosotros h2,
+	.contacto h2 {
+		font-size: 27px;
+	}
+}
+
+
+
+
+
+

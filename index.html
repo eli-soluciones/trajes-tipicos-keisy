@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Trajes típicos de Guatemala. Descubre nuestra colección de huipiles, cortes y trajes tradicionales.">
+
+    <title>Trajes Típicos KEISY | Tradición y Elegancia</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <a href="#inicio" class="logo">
+            TRAJES <span>TÍPICOS KEISY</span>
+        </a>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+            <a href="admin.html">Administración</a>
+        </nav>
+
+        <button class="boton-carrito" onclick="mostrarCarrito()">
+            Carrito (<span id="contador">0</span>)
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- PORTADA -->
+        <section class="portada" id="inicio">
+
+            <div class="portada-contenido">
+
+                <p class="etiqueta">
+                    CULTURA Y TRADICIÓN GUATEMALTECA
+                </p>
+
+                <h1>La tradición que nos viste</h1>
+
+                <p>
+                    Descubre la belleza de los trajes típicos,
+                    tejidos que representan nuestra historia,
+                    identidad y cultura.
+                </p>
+
+                <a href="#catalogo" class="boton-principal">
+                    Ver colección
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORÍAS -->
+        <section class="categorias">
+
+            <h2>Nuestras categorías</h2>
+
+            <div class="categorias-lista">
+
+                <button onclick="filtrar('Todos')">
+                    Todos
+                </button>
+
+                <button onclick="filtrar('Huipiles')">
+                    Huipiles
+                </button>
+
+                <button onclick="filtrar('Cortes')">
+                    Cortes
+                </button>
+
+                <button onclick="filtrar('Trajes completos')">
+                    Trajes completos
+                </button>
+
+                <button onclick="filtrar('Accesorios')">
+                    Accesorios
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATÁLOGO -->
+        <section class="catalogo" id="catalogo">
+
+            <div class="titulo-seccion">
+
+                <p>HECHO CON TRADICIÓN</p>
+
+                <h2>Nuestra colección</h2>
+
+                <span>
+                    Encuentra el traje ideal para ti.
+                </span>
+
+            </div>
+
+            <input
+                type="search"
+                id="buscador"
+                placeholder="Buscar productos..."
+                oninput="buscarProductos()"
+            >
+
+            <div id="mensajeCatalogo"></div>
+
+            <div class="productos" id="productos"></div>
+
+        </section>
+
+
+        <!-- NOSOTROS -->
+        <section class="nosotros" id="nosotros">
+
+            <div>
+
+                <p class="etiqueta">
+                    NUESTRA IDENTIDAD
+                </p>
+
+                <h2>
+                    Más que un traje, una tradición.
+                </h2>
+
+                <p>
+                    En Trajes Típicos KEISY valoramos la riqueza
+                    cultural de Guatemala. Cada tejido y cada
+                    diseño representan una parte de nuestras
+                    raíces y tradiciones.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACTO -->
+        <section class="contacto" id="contacto">
+
+            <h2>
+                ¿Buscas un traje en especial?
+            </h2>
+
+            <p>
+                Comunícate con nosotros y con gusto te atenderemos.
+            </p>
+
+            <button
+                class="boton-principal"
+                onclick="contactar()"
+            >
+                Contactar por WhatsApp
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- CARRITO -->
+    <div
+        class="carrito-fondo"
+        id="fondoCarrito"
+        onclick="cerrarCarrito()"
+    >
+
+        <aside
+            class="carrito"
+            onclick="event.stopPropagation()"
+        >
+
+            <button
+                class="cerrar"
+                onclick="cerrarCarrito()"
+            >
+                X
+            </button>
+
+            <h2>Mi carrito</h2>
+
+            <div id="listaCarrito"></div>
+
+            <h3 id="total">
+                Total: Q0.00
+            </h3>
+
+            <button
+                class="boton-principal"
+                onclick="hacerPedido()"
+            >
+                Realizar pedido por WhatsApp
+            </button>
+
+        </aside>
+
+    </div>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <h2>TRAJES TÍPICOS KEISY</h2>
+
+        <p>
+            La tradición que nos viste.
+        </p>
+
+        <p>
+            © 2026 Trajes Típicos KEISY.
+            Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+
+    <!-- CONEXIÓN CON SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase-config.js"></script>
+
+    <!-- FUNCIONES DE LA TIENDA -->
+    <script src="funciones.js"></script>
+
+</body>
+</html>

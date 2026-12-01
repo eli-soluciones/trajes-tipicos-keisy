@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administración | Trajes Típicos KEISY</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f3ed;
+            color: #39272a;
+            margin: 0;
+        }
+
+        header {
+            background: #512d36;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #f5dfb9;
+        }
+
+        .contenedor {
+            width: 92%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px #00000010;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 13px 0 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d9c8b5;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .guardar {
+            background: #512d36;
+            color: white;
+            width: 100%;
+        }
+
+        .cancelar {
+            background: #777;
+            color: white;
+            width: 100%;
+        }
+
+        .editar {
+            background: #b78a58;
+            color: white;
+        }
+
+        .eliminar {
+            background: #a93636;
+            color: white;
+        }
+
+        .salir {
+            background: #a93636;
+            color: white;
+        }
+
+        .volver {
+            display: inline-block;
+            color: #512d36;
+            margin-bottom: 20px;
+        }
+
+        .resumen {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .resumen div {
+            background: #eee4d8;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .resumen strong {
+            display: block;
+            font-size: 25px;
+            margin-top: 8px;
+        }
+
+        .producto-admin {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .producto-admin img {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+        .datos {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .mensaje {
+            margin: 12px 0;
+            padding: 10px;
+            border-radius: 5px;
+            background: #eee4d8;
+            overflow-wrap: anywhere;
+        }
+
+        .oculto {
+            display: none !important;
+        }
+
+        .barra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media(max-width: 600px) {
+            .resumen {
+                grid-template-columns: 1fr;
+            }
+
+            .producto-admin {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>TRAJES TÍPICOS KEISY</h1>
+    <p>Panel de administración</p>
+</header>
+
+<main class="contenedor">
+
+    <a href="index.html" class="volver">
+        ← Volver a la tienda
+    </a>
+
+    <!-- INICIO DE SESIÓN -->
+    <section class="panel" id="panelLogin">
+
+        <h2>Acceso de administrador</h2>
+
+        <form id="formLogin">
+
+            <label>Correo electrónico</label>
+
+            <input
+                type="email"
+                id="correo"
+                required
+                placeholder="Tu correo electrónico"
+            >
+
+            <label>Contraseña</label>
+
+            <input
+                type="password"
+                id="contrasena"
+                required
+                placeholder="Tu contraseña"
+            >
+
+            <button type="submit" class="guardar">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+        <div id="mensajeLogin" class="mensaje"></div>
+
+    </section>
+
+
+    <!-- PANEL ADMINISTRADOR -->
+    <div id="panelAdmin" class="oculto">
+
+        <div class="barra">
+            <h2>Administración de productos</h2>
+
+            <button class="salir" onclick="cerrarSesion()">
+                Cerrar sesión
+            </button>
+        </div>
+
+        <!-- RESUMEN -->
+        <section class="resumen">
+
+            <div>
+                Productos registrados
+                <strong id="totalProductos">0</strong>
+            </div>
+
+            <div>
+                Unidades disponibles
+                <strong id="totalUnidades">0</strong>
+            </div>
+
+        </section>
+
+
+        <!-- FORMULARIO -->
+        <section class="panel">
+
+            <h2 id="tituloFormulario">
+                Agregar producto
+            </h2>
+
+            <form id="formulario">
+
+                <input type="hidden" id="productoId">
+
+                <label>Nombre del producto</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    placeholder="Ej. Huipil tradicional"
+                    required
+                >
+
+                <label>Categoría</label>
+
+                <select id="categoria" required>
+                    <option value="">Cargando categorías...</option>
+                </select>
+
+                <label>Precio en quetzales</label>
+
+                <input
+                    type="number"
+                    id="precio"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <label>Existencias</label>
+
+                <input
+                    type="number"
+                    id="stock"
+                    min="0"
+                    step="1"
+                    value="1"
+                    required
+                >
+
+                <label>Descripción</label>
+
+                <textarea
+                    id="descripcion"
+                    placeholder="Describe el producto"
+                    required
+                ></textarea>
+
+                <label>Fotografía del producto</label>
+
+                <input
+                    type="file"
+                    id="imagen"
+                    accept="image/*"
+                >
+
+                <p>
+                    Puedes seleccionar una fotografía desde tu computadora.
+                    Si editas un producto sin seleccionar otra imagen,
+                    se conservará la fotografía anterior.
+                </p>
+
+                <div id="estadoImagen"></div>
+
+                <button
+                    type="submit"
+                    class="guardar"
+                    id="botonGuardar"
+                >
+                    Guardar producto
+                </button>
+
+                <button
+                    type="button"
+                    class="cancelar oculto"
+                    id="cancelar"
+                    onclick="limpiarFormulario()"
+                >
+                    Cancelar edición
+                </button>
+
+            </form>
+
+            <div id="mensajeAdmin" class="mensaje"></div>
+
+        </section>
+
+
+        <!-- LISTA DE PRODUCTOS -->
+        <section class="panel">
+
+            <h2>Mis productos</h2>
+
+            <div id="listaProductos">
+                Cargando productos...
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase-config.js"></script>
+
+
+<script>
+
+// ========================================
+// VARIABLES
+// ========================================
+
+let productosAdmin = [];
+let categoriasAdmin = [];
+let imagenActual = "";
+
+const BUCKET = "productos";
+
+
+// ========================================
+// MENSAJES
+// ========================================
+
+function mensaje(texto, elemento = "mensajeAdmin") {
+    document.getElementById(elemento).textContent = texto;
+}
+
+
+// ========================================
+// INICIAR PANEL
+// ========================================
+
+document.addEventListener("DOMContentLoaded", iniciarPanel);
+
+async function iniciarPanel() {
+
+    const { data, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error) {
+        mensaje(error.message, "mensajeLogin");
+        return;
+    }
+
+    if (data.session) {
+        await mostrarPanelAdmin();
+    } else {
+        document.getElementById("panelLogin")
+            .classList.remove("oculto");
+    }
+}
+
+
+// ========================================
+// INICIAR SESIÓN
+// ========================================
+
+document.getElementById("formLogin")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    mensaje("Verificando acceso...", "mensajeLogin");
+
+    const email = document.getElementById("correo").value;
+    const password = document.getElementById("contrasena").value;
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        mensaje("No se pudo iniciar sesión: " + error.message,
+            "mensajeLogin");
+        return;
+    }
+
+    await mostrarPanelAdmin();
+
+});
+
+
+// ========================================
+// MOSTRAR ADMINISTRACIÓN
+// ========================================
+
+async function mostrarPanelAdmin() {
+
+    document.getElementById("panelLogin")
+        .classList.add("oculto");
+
+    document.getElementById("panelAdmin")
+        .classList.remove("oculto");
+
+    await cargarCategorias();
+    await cargarProductosAdmin();
+
+}
+
+
+// ========================================
+// CARGAR CATEGORÍAS
+// ========================================
+
+async function cargarCategorias() {
+
+    const select = document.getElementById("categoria");
+
+    const { data, error } = await supabaseClient
+        .from("categorias")
+        .select("id, nombre")
+        .order("nombre");
+
+    if (error) {
+        mensaje("Error al cargar categorías: " + error.message);
+        return;
+    }
+
+    categoriasAdmin = data || [];
+
+    select.innerHTML = '<option value="">Selecciona una categoría</option>';
+
+    categoriasAdmin.forEach(categoria => {
+
+        const opcion = document.createElement("option");
+
+        opcion.value = categoria.id;
+        opcion.textContent = categoria.nombre;
+
+        select.appendChild(opcion);
+
+    });
+
+}
+
+
+// ========================================
+// CARGAR PRODUCTOS
+// ========================================
+
+async function cargarProductosAdmin() {
+
+    const lista = document.getElementById("listaProductos");
+
+    lista.textContent = "Cargando productos...";
+
+    const { data, error } = await supabaseClient
+        .from("productos")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        lista.textContent = "Error al cargar productos: " + error.message;
+        return;
+    }
+
+    productosAdmin = data || [];
+
+    actualizarResumen();
+    mostrarListaProductos();
+
+}
+
+
+// ========================================
+// RESUMEN
+// ========================================
+
+function actualizarResumen() {
+
+    document.getElementById("totalProductos").textContent =
+        productosAdmin.length;
+
+    const unidades = productosAdmin.reduce(
+        (total, p) => total + Number(p.stock || 0),
+        0
+    );
+
+    document.getElementById("totalUnidades").textContent = unidades;
+
+}
+
+
+// ========================================
+// MOSTRAR PRODUCTOS
+// ========================================
+
+function mostrarListaProductos() {
+
+    const lista = document.getElementById("listaProductos");
+
+    if (productosAdmin.length === 0) {
+        lista.innerHTML = "<p>No tienes productos registrados.</p>";
+        return;
+    }
+
+    lista.innerHTML = productosAdmin.map(p => {
+
+        const categoria = categoriasAdmin.find(
+            c => String(c.id) === String(p.categoria_id)
+        );
+
+        return `
+            <div class="producto-admin">
+
+                <img
+                    src="${escapar(p.imagen_url || "https://placehold.co/100x100?text=Producto")}"
+                    alt="Fotografía del producto"
+                >
+
+                <div class="datos">
+
+                    <strong>${escapar(p.nombre)}</strong>
+
+                    <p>${escapar(categoria?.nombre || "Sin categoría")}</p>
+
+                    <p>Precio: Q${Number(p.precio).toFixed(2)}</p>
+
+                    <p>Existencias: ${Number(p.stock || 0)}</p>
+
+                    <p>Estado: ${p.activo ? "Activo" : "Inactivo"}</p>
+
+                </div>
+
+                <button class="editar"
+                    onclick="editarProducto('${p.id}')">
+                    Editar
+                </button>
+
+                <button class="eliminar"
+                    onclick="eliminarProducto('${p.id}')">
+                    Eliminar
+                </button>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// ========================================
+// ESCAPAR TEXTO
+// ========================================
+
+function escapar(valor) {
+
+    return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[caracter]);
+
+}
+
+
+// ========================================
+// SUBIR FOTOGRAFÍA
+// ========================================
+
+async function subirFotografia(archivo) {
+
+    const extension = archivo.name.split(".").pop().toLowerCase();
+
+    const nombreArchivo =
+        crypto.randomUUID() + "." + extension;
+
+    const ruta = "productos/" + nombreArchivo;
+
+    const { error } = await supabaseClient.storage
+        .from(BUCKET)
+        .upload(ruta, archivo, {
+            cacheControl: "3600",
+            upsert: false
+        });
+
+    if (error) {
+        throw error;
+    }
+
+    const { data } = supabaseClient.storage
+        .from(BUCKET)
+        .getPublicUrl(ruta);
+
+    return data.publicUrl;
+
+}
+
+
+// ========================================
+// GUARDAR PRODUCTO
+// ========================================
+
+document.getElementById("formulario")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const boton = document.getElementById("botonGuardar");
+
+    boton.disabled = true;
+    boton.textContent = "Guardando...";
+
+    try {
+
+        const id = document.getElementById("productoId").value;
+
+        const archivo = document.getElementById("imagen").files[0];
+
+        let imagenUrl = imagenActual;
+
+        if (archivo) {
+
+            if (!archivo.type.startsWith("image/")) {
+                throw new Error("Selecciona un archivo de imagen válido.");
+            }
+
+            if (archivo.size > 5 * 1024 * 1024) {
+                throw new Error("La fotografía no debe superar los 5 MB.");
+            }
+
+            imagenUrl = await subirFotografia(archivo);
+
+        }
+
+        const producto = {
+
+            nombre: document.getElementById("nombre").value.trim(),
+
+            categoria_id: document.getElementById("categoria").value,
+
+            precio: Number(document.getElementById("precio").value),
+
+            stock: Number(document.getElementById("stock").value),
+
+            descripcion: document.getElementById("descripcion").value.trim(),
+
+            imagen_url: imagenUrl || null,
+
+            activo: true
+
+        };
+
+        if (
+            !producto.nombre ||
+            !producto.categoria_id ||
+            !Number.isFinite(producto.precio) ||
+            producto.precio <= 0 ||
+            !Number.isInteger(producto.stock) ||
+            producto.stock < 0 ||
+            !producto.descripcion
+        ) {
+            throw new Error("Revisa los datos del formulario.");
+        }
+
+        let resultado;
+
+        if (id) {
+
+            resultado = await supabaseClient
+                .from("productos")
+                .update(producto)
+                .eq("id", id);
+
+        } else {
+
+            resultado = await supabaseClient
+                .from("productos")
+                .insert(producto);
+
+        }
+
+        if (resultado.error) {
+            throw resultado.error;
+        }
+
+        mensaje(
+            id
+                ? "Producto actualizado correctamente."
+                : "Producto guardado correctamente."
+        );
+
+        limpiarFormulario();
+
+        await cargarProductosAdmin();
+
+    } catch (error) {
+
+        mensaje("Error: " + error.message);
+
+    } finally {
+
+        boton.disabled = false;
+        boton.textContent = "Guardar producto";
+
+    }
+
+});
+
+
+// ========================================
+// EDITAR PRODUCTO
+// ========================================
+
+function editarProducto(id) {
+
+    const producto = productosAdmin.find(
+        p => String(p.id) === String(id)
+    );
+
+    if (!producto) return;
+
+    document.getElementById("productoId").value = producto.id;
+
+    document.getElementById("nombre").value = producto.nombre;
+
+    document.getElementById("categoria").value =
+        producto.categoria_id;
+
+    document.getElementById("precio").value = producto.precio;
+
+    document.getElementById("stock").value = producto.stock;
+
+    document.getElementById("descripcion").value =
+        producto.descripcion || "";
+
+    imagenActual = producto.imagen_url || "";
+
+    document.getElementById("estadoImagen").textContent =
+        imagenActual
+            ? "Este producto ya tiene una fotografía. Puedes conservarla o seleccionar otra."
+            : "Este producto no tiene fotografía.";
+
+    document.getElementById("tituloFormulario").textContent =
+        "Editar producto";
+
+    document.getElementById("cancelar")
+        .classList.remove("oculto");
+
+    document.getElementById("botonGuardar")
+        .textContent = "Actualizar producto";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// ========================================
+// ELIMINAR PRODUCTO
+// ========================================
+
+async function eliminarProducto(id) {
+
+    const confirmar = confirm(
+        "¿Seguro que deseas eliminar este producto?"
+    );
+
+    if (!confirmar) return;
+
+    const { error } = await supabaseClient
+        .from("productos")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        mensaje("No se pudo eliminar: " + error.message);
+        return;
+    }
+
+    mensaje("Producto eliminado correctamente.");
+
+    await cargarProductosAdmin();
+
+}
+
+
+// ========================================
+// LIMPIAR FORMULARIO
+// ========================================
+
+function limpiarFormulario() {
+
+    document.getElementById("formulario").reset();
+
+    document.getElementById("productoId").value = "";
+
+    imagenActual = "";
+
+    document.getElementById("estadoImagen").textContent = "";
+
+    document.getElementById("tituloFormulario").textContent =
+        "Agregar producto";
+
+    document.getElementById("cancelar")
+        .classList.add("oculto");
+
+    document.getElementById("botonGuardar")
+        .textContent = "Guardar producto";
+
+}
+
+
+// ========================================
+// CERRAR SESIÓN
+// ========================================
+
+async function cerrarSesion() {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        mensaje("Error al cerrar sesión: " + error.message);
+        return;
+    }
+
+    location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
